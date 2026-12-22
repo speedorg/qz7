@@ -2,9 +2,6 @@ name: unity
 # The queue candidate only. On a pull request the job is skipped, which counts as passed and admits it to the queue.
 on: [pull_request, merge_group]
 permissions: { contents: read }
-concurrency:   # newest queue candidate wins: with HEADGREEN one run covers the whole group
-  group: unity-${{ github.event_name }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 jobs:
   unity:
     if: github.event_name == 'merge_group'
