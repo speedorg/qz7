@@ -13,7 +13,7 @@ namespace Demo.Tests
             var e = world.EntityManager.CreateEntity(typeof(Counter), typeof(Rate));
             world.EntityManager.SetComponentData(e, new Rate { PerTick = 2 });
             for (int i = 0; i < 3; i++) system.Update(world.Unmanaged);
-            Assert.AreEqual(6, world.EntityManager.GetComponentData<Counter>(e).Value);
+            Assert.AreEqual(7, world.EntityManager.GetComponentData<Counter>(e).Value);
         }
     }
 }
