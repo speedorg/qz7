@@ -10,3 +10,4 @@ jobs:
         with: { fetch-depth: 0 }
       - run: bash tools/tests/meta-check-test.sh
       - run: python tools/meta-check.py --tree HEAD
+      - run: python tools/queue-check.py
