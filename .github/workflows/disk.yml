@@ -1,0 +1,13 @@
+name: disk
+on: pull_request
+permissions: { contents: read }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: df -h / /mnt; nproc; free -g | head -2
+      - run: curl -s -r 0-1073741823 -o /dev/null -w '%{size_download} bytes in %{time_total}s\n' https://download.unity3d.com/download_unity/60b2a45256de/LinuxEditorInstaller/Unity-7000.0.0b2.tar.xz
+  windows:
+    runs-on: windows-latest
+    steps:
+      - run: Get-PSDrive -PSProvider FileSystem | Format-Table Name,Free; $env:NUMBER_OF_PROCESSORS
