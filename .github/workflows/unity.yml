@@ -1,0 +1,17 @@
+name: unity
+# The queue candidate only. On a pull request the job is skipped, which counts as passed and admits it to the queue.
+on: [pull_request, merge_group]
+permissions: { contents: read }
+jobs:
+  unity:
+    if: github.event_name == 'merge_group'
+    runs-on: [self-hosted, qz-unity]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { clean: false }
+      - name: compile and EditMode
+        shell: cmd
+        run: |
+          git clean -ffdq
+          powershell -NoProfile -ExecutionPolicy Bypass -File tools\unity-gate.ps1
